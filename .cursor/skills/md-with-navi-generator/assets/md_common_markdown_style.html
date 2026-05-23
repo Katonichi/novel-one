@@ -1,0 +1,291 @@
+<!-- md_common_markdown_style.html: 通常Markdown共通スタイル（CssOnly は本ファイルのみ。ナビ時は md_with_navi_style.html と連結） -->
+<!-- ▼通常Markdown共通スタイル（style.cssと同等） -->
+<style>
+/* Google Fontsのインポート */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* 基本スタイル */
+body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif; 
+    padding: 0 12px;
+    margin: 0 auto;
+    font-size: 1rem; /* 基本フォントサイズを16pxに設定 */
+    line-height: 1.5;
+}
+
+html {
+    min-width: 200px;
+    max-width: 1200px;
+    margin: 0 auto; /* 中央寄せ */
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+/* 見出しスタイル */
+h1, h2, h3 {
+	font-weight: normal;
+    margin-left: -0.6em;
+}
+
+h2 {
+    margin-top: 3rem;
+}
+h3 {
+    margin-top: 3rem;
+}
+h4 {
+    margin-top: 2.5rem;
+}
+h5 {
+    margin-top: 1.8rem;
+}
+h6 {
+    margin-top: 1.6rem;
+}
+h2 + section > h3,
+h2 + h3 {
+    margin-top: 2rem;
+}
+h3 + section > h4,
+h3 + h4 {
+    margin-top: 2rem;
+}
+h4 + section > h5,
+h4 + h5 {
+    margin-top: 1.5rem;
+}
+
+h1 {
+	font-size: 1.5em;
+	padding: 0 0 0.3em 0.5em;
+	line-height: 1.2;
+    margin-bottom: 1em;
+}
+
+h2 {
+	font-weight: normal;
+	font-size: 2em;
+	padding: 0 0 0.3em 0.2em;
+	border-bottom-width: 2px;
+	border-bottom-style: solid;
+    margin-bottom: 0.9em;
+}
+
+h3 {
+    font-size: 1.6em;
+    background: #e4e6f6;
+    padding: 0.35em 0.7em 0.2em;
+    margin-bottom: 1em;
+    border-radius: 6px;
+}
+
+h4 {
+    font-size: 1.35em;
+	border-left: 8px solid #8496d6;
+    color :#4a5cc0;
+    padding-left: 0.5em;
+    margin-left: -0.2em;
+    margin-bottom: 1.5rem;
+}
+
+h5 {
+    font-size: 1.2em;
+    margin-left: 0.5em;
+    margin-bottom: 1em;
+    padding-bottom: 0.3em;
+    padding-left: 0.2em;
+    border-bottom: 2px solid #8496d6;
+}
+
+h6 {
+    font-size: 1.1em;
+    margin-left: 1.2em;
+    color :#4a5cc0;
+    margin-bottom: 0.9em;
+}
+h6:before {
+    content: "◆ ";
+    color: #8496d6;
+}
+
+p {
+    line-height: 1.4;
+    margin-bottom: 0.5em;
+}
+
+ul, ol {
+    padding-left: 46px;
+	margin-bottom: 1.5em;
+    margin-top: 0.5em;
+}
+
+li {
+    padding-left: 0em;
+    margin-bottom: 0.3em;
+    list-style-position: outside;
+    line-height: 1.45;
+}
+ol li {
+    padding-left: 0.5em;
+    margin-bottom: 0.5em;
+}
+/* 子リストの位置を調整 */
+li ul {
+    margin-top: 0.6em; 
+    margin-left: 1em;
+    padding-left: 25px;
+    list-style-type: disclosure-closed;
+}
+li ol {
+    margin-top: 0.6em; 
+    padding-left: 25px;
+}
+li ul li,
+li ol li{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+li ul li:last-child,
+li ol li:last-child{
+    margin-bottom: 1.1em;
+}
+
+li > p {
+    margin-bottom: 0.5em;
+    margin-top: 0;
+    margin-left: 1.2em;
+}
+
+/* 引用スタイル */
+blockquote {
+	background: #f6f8ff;
+	border-left: 7px solid #9aacf0;
+	margin: 1.5em 2em 2em 3.5em;
+	padding: 1em 1em 1em 2.5em;
+	font-size: 0.95em;
+}
+blockquote > p {
+    margin: 0.5em 0 0.5em 0;
+}
+blockquote > p:first-child {
+	margin-top: 0;
+}
+blockquote > p:last-child {
+	margin-bottom: 0;
+}
+
+/* コードスタイル */
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	line-height: 1.357em;
+}
+
+pre {
+    background-color: #FAFAFA; 
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    padding: 12px; 
+    line-height: 19px;
+    font-size: 1em;
+    margin: 1.5em 0px;
+}
+
+pre:not(.hljs) {
+	padding: 10px; 
+}
+
+pre code {
+	color: black;
+	tab-size: 4;
+}
+
+/* **字下げまとめ（※見出し以外）** */
+ul, ol {margin-left: 1.8em;}
+p      {margin-left: 3.3em; text-indent: -1em;}
+table  {margin-left: 2.7em;}
+pre    {margin-left: 3.2em;}
+
+/* ページブレーク */
+.page {
+	page-break-after: always;
+}
+
+/* 画像スタイル */
+img {
+	max-width: 60%;
+    height: auto;
+	max-height: 60%;
+	display: block; 
+	border: 2px solid #BBB;
+    padding: 5px;
+    margin: 1em 0.5em 1.5em; 
+}
+
+/* 表 */
+table {
+	margin-bottom: 2em;
+    margin-top: 1.2em;
+    font-size: 0.95em;
+}
+table thead {
+	background-color: #F0f0f0;
+}
+table td, table th {
+	border: 1px solid #CCC;
+}
+
+/* その他のスタイル */
+.emoji {
+	height: 1.4em;
+}
+
+/* インラインコードスタイル */
+:not(pre):not(.hljs) > code {
+	color: #e94E35; 
+	font-size: 0.9em;
+	font-weight: bold;
+}
+
+/* Mermaidコードブロックのスタイル */
+pre > code.language-mermaid > .mermaid {
+	text-align: center;
+	margin: 0 auto; 
+	border: 0px; 
+}
+
+/* 見切れ対策 */
+.mermaid svg foreignObject {
+	overflow: visible !important;
+}
+.mermaid svg p {
+	text-indent: 0;
+}
+.mermaid svg .edgeLabel p {
+	padding: 0.3em 0.5em 0.2em;
+	font-weight: bold;
+}
+
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+body > hr {
+	display: none;
+}
+
+hr {
+    margin: 1.5em 0;
+}
+
+</style>
+<!-- ▲通常Markdown共通スタイル（style.cssと同等） -->

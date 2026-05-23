@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PLAN_novel-one_skill_navi.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+<link rel="stylesheet" href="file:///c%3A/html/PROJECT/%E2%96%A0%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD%E3%80%8Cmarkdown-pdf%E3%80%8D%E7%94%A8CSS/style.css" type="text/css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<!-- md_common_markdown_style.html: 通常Markdown共通スタイル（CssOnly は本ファイルのみ。ナビ時は md_with_navi_style.html と連結） -->
+<!-- ▼通常Markdown共通スタイル（style.cssと同等） -->
+<style>
+/* Google Fontsのインポート */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* 基本スタイル */
+body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif; 
+    padding: 0 12px;
+    margin: 0 auto;
+    font-size: 1rem; /* 基本フォントサイズを16pxに設定 */
+    line-height: 1.5;
+}
+
+html {
+    min-width: 200px;
+    max-width: 1200px;
+    margin: 0 auto; /* 中央寄せ */
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+/* 見出しスタイル */
+h1, h2, h3 {
+	font-weight: normal;
+    margin-left: -0.6em;
+}
+
+h2 {
+    margin-top: 3rem;
+}
+h3 {
+    margin-top: 3rem;
+}
+h4 {
+    margin-top: 2.5rem;
+}
+h5 {
+    margin-top: 1.8rem;
+}
+h6 {
+    margin-top: 1.6rem;
+}
+h2 + section > h3,
+h2 + h3 {
+    margin-top: 2rem;
+}
+h3 + section > h4,
+h3 + h4 {
+    margin-top: 2rem;
+}
+h4 + section > h5,
+h4 + h5 {
+    margin-top: 1.5rem;
+}
+
+h1 {
+	font-size: 1.5em;
+	padding: 0 0 0.3em 0.5em;
+	line-height: 1.2;
+    margin-bottom: 1em;
+}
+
+h2 {
+	font-weight: normal;
+	font-size: 2em;
+	padding: 0 0 0.3em 0.2em;
+	border-bottom-width: 2px;
+	border-bottom-style: solid;
+    margin-bottom: 0.9em;
+}
+
+h3 {
+    font-size: 1.6em;
+    background: #e4e6f6;
+    padding: 0.35em 0.7em 0.2em;
+    margin-bottom: 1em;
+    border-radius: 6px;
+}
+
+h4 {
+    font-size: 1.35em;
+	border-left: 8px solid #8496d6;
+    color :#4a5cc0;
+    padding-left: 0.5em;
+    margin-left: -0.2em;
+    margin-bottom: 1.5rem;
+}
+
+h5 {
+    font-size: 1.2em;
+    margin-left: 0.5em;
+    margin-bottom: 1em;
+    padding-bottom: 0.3em;
+    padding-left: 0.2em;
+    border-bottom: 2px solid #8496d6;
+}
+
+h6 {
+    font-size: 1.1em;
+    margin-left: 1.2em;
+    color :#4a5cc0;
+    margin-bottom: 0.9em;
+}
+h6:before {
+    content: "◆ ";
+    color: #8496d6;
+}
+
+p {
+    line-height: 1.4;
+    margin-bottom: 0.5em;
+}
+
+ul, ol {
+    padding-left: 46px;
+	margin-bottom: 1.5em;
+    margin-top: 0.5em;
+}
+
+li {
+    padding-left: 0em;
+    margin-bottom: 0.3em;
+    list-style-position: outside;
+    line-height: 1.45;
+}
+ol li {
+    padding-left: 0.5em;
+    margin-bottom: 0.5em;
+}
+/* 子リストの位置を調整 */
+li ul {
+    margin-top: 0.6em; 
+    margin-left: 1em;
+    padding-left: 25px;
+    list-style-type: disclosure-closed;
+}
+li ol {
+    margin-top: 0.6em; 
+    padding-left: 25px;
+}
+li ul li,
+li ol li{
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+li ul li:last-child,
+li ol li:last-child{
+    margin-bottom: 1.1em;
+}
+
+li > p {
+    margin-bottom: 0.5em;
+    margin-top: 0;
+    margin-left: 1.2em;
+}
+
+/* 引用スタイル */
+blockquote {
+	background: #f6f8ff;
+	border-left: 7px solid #9aacf0;
+	margin: 1.5em 2em 2em 3.5em;
+	padding: 1em 1em 1em 2.5em;
+	font-size: 0.95em;
+}
+blockquote > p {
+    margin: 0.5em 0 0.5em 0;
+}
+blockquote > p:first-child {
+	margin-top: 0;
+}
+blockquote > p:last-child {
+	margin-bottom: 0;
+}
+
+/* コードスタイル */
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	line-height: 1.357em;
+}
+
+pre {
+    background-color: #FAFAFA; 
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    padding: 12px; 
+    line-height: 19px;
+    font-size: 1em;
+    margin: 1.5em 0px;
+}
+
+pre:not(.hljs) {
+	padding: 10px; 
+}
+
+pre code {
+	color: black;
+	tab-size: 4;
+}
+
+/* **字下げまとめ（※見出し以外）** */
+ul, ol {margin-left: 1.8em;}
+p      {margin-left: 3.3em; text-indent: -1em;}
+table  {margin-left: 2.7em;}
+pre    {margin-left: 3.2em;}
+
+/* ページブレーク */
+.page {
+	page-break-after: always;
+}
+
+/* 画像スタイル */
+img {
+	max-width: 60%;
+    height: auto;
+	max-height: 60%;
+	display: block; 
+	border: 2px solid #BBB;
+    padding: 5px;
+    margin: 1em 0.5em 1.5em; 
+}
+
+/* 表 */
+table {
+	margin-bottom: 2em;
+    margin-top: 1.2em;
+    font-size: 0.95em;
+}
+table thead {
+	background-color: #F0f0f0;
+}
+table td, table th {
+	border: 1px solid #CCC;
+}
+
+/* その他のスタイル */
+.emoji {
+	height: 1.4em;
+}
+
+/* インラインコードスタイル */
+:not(pre):not(.hljs) > code {
+	color: #e94E35; 
+	font-size: 0.9em;
+	font-weight: bold;
+}
+
+/* Mermaidコードブロックのスタイル */
+pre > code.language-mermaid > .mermaid {
+	text-align: center;
+	margin: 0 auto; 
+	border: 0px; 
+}
+
+/* 見切れ対策 */
+.mermaid svg foreignObject {
+	overflow: visible !important;
+}
+.mermaid svg p {
+	text-indent: 0;
+}
+.mermaid svg .edgeLabel p {
+	padding: 0.3em 0.5em 0.2em;
+	font-weight: bold;
+}
+
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+body > hr {
+	display: none;
+}
+
+hr {
+    margin: 1.5em 0;
+}
+
+</style>
+<!-- ▲通常Markdown共通スタイル（style.cssと同等） -->
+<!-- md_with_navi_style.html: サイドバー目次ナビ用スタイル＋JS。共通スタイルは md_common_markdown_style.html（スクリプトが先に連結） -->
+<!-- ▼HTML目次メニュー用スタイル＋JS -->
+<style>
+/* CSS Reset & Basics（HTMLメニュー用CSS） */
+:root { --sidebar-width: 420px; --main-max-width: 1520px; --primary-color: #2563eb; --text-color: #334155; --bg-color: #ffffff; --sidebar-bg: #ffffff; }
+
+/* Force Reset html/body to override style.css */
+html { 
+  scroll-behavior: auto !important; /* JS handles smooth scroll to avoid conflict */
+  max-width: none !important; 
+  margin: 0 !important; 
+  padding: 0 !important;
+  width: 100%;
+}
+body { 
+  margin: 0 !important; 
+  padding: 0 !important; 
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; 
+  color: var(--text-color); 
+  background: var(--bg-color); 
+  line-height: 1.6; 
+  overflow-x: hidden; 
+  width: 100%;
+  max-width: none !important;
+}
+* { box-sizing: border-box; }
+
+/* Sidebar (.sub) */
+.sub {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 62px 20px 40px; /* Top padding for toggle button */
+  transform: translateX(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.02);
+}
+.sub.closed { transform: translateX(calc(var(--sidebar-width) * -1)); }
+
+/* Sidebar Content Styles */
+.sub h2 { font-size: 1.25rem; margin: 0 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+.sub ul { list-style: none; padding: 0; margin: 0; }
+.sub ul ul { padding-left: 1.2rem; margin-top: 0.25rem; }
+.sub li {  }
+.sub li  {
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+}
+/* 目次タイトル */
+.sub>ul>li>a  {
+  margin-bottom: 1em;
+}
+/* 最上位レベル */
+.sub>ul>li>ul>li>a  {
+  font-weight: bold;
+  font-size: 1rem;
+  background: #d2d8e0;
+  padding: 0.7rem 0.8rem 0.5rem;
+}
+/* 二階層レベル */
+.sub>ul>li>ul>li>ul>li>a  {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.sub a {
+  display: block; padding: 0.4rem 0.8rem 0.3rem;
+  text-decoration: none; 
+  /* color: #64748b; */
+  color: #34445b;
+  font-size: 0.9rem; border-radius:3px;
+  transition: all 0.1s ease;
+  border-left: 3px solid transparent;
+  background: #F4F6F8; 
+  line-height: 1.3;
+}
+.sub a:focus { 
+  outline: none;
+}
+.sub a:active { 
+    position: relative;
+    top: 1px;
+}
+.sub a:hover { 
+  background: #e3f0ff; color: var(--primary-color);
+  /* color: #0f172a;  */
+}
+.sub li.active > a {
+  background: #eff6ff; color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* h1 */
+h1 {
+  margin-left: var(--sidebar-width);
+  padding: 5px 20px 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Main Content (.main) */
+.main {
+  max-width: var(--main-max-width);
+  /* Default state: pushed by sidebar */
+  margin-left: var(--sidebar-width);
+  padding: 0 60px 40px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Centering Logic for Wide Screens */
+@media (min-width: 1550px) { /* 1100px (main) + 420px (sidebar) + padding buffer */
+  .main {
+    /* Center in the remaining space: (100vw - sidebar) / 2 - (main / 2) + sidebar 
+       = 50vw - 210 + 420 - 550 = 50vw - 340 ... complicated.
+       
+       Easier:
+       margin-left: auto; margin-right: auto;
+       But we need to respect the sidebar space.
+       
+       Method: 
+       padding-left: sidebar-width (on body or wrapper) and main is centered? 
+       No, sidebar is fixed.
+       
+       We can set margin-left to:
+       calc(var(--sidebar-width) + (100vw - var(--sidebar-width) - var(--main-max-width)) / 2)
+    */
+    margin-left: calc(var(--sidebar-width) + max(0px, (100vw - var(--sidebar-width) - var(--main-max-width)) / 2));
+    margin-right: auto; /* Ensure right margin is auto to balance if needed, though formula handles left */
+  }
+}
+
+h1.expanded    { margin-left: 0; padding-left: 80px;}
+.main.expanded { 
+  margin-left: auto !important; 
+  margin-right: auto !important; 
+  max-width: var(--main-max-width);
+}
+
+/* Toggle Button */
+.menu-toggle {
+  position: fixed; top: 7px; left: 18px;
+  width: 44px; height: 44px;
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 8px; cursor: pointer;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  gap: 5px; z-index: 1000;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+.menu-toggle:hover { background: #f8fafc; transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+.menu-toggle span {
+  display: block; width: 20px; height: 2px;
+  background: #334155; border-radius: 2px;
+  transition: all 0.3s ease;
+}
+/* Toggle Active State */
+.menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed; bottom: 30px; right: 30px;
+  width: 50px; height: 50px;
+  background: var(--primary-color); color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  z-index: 9999;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4); }
+.back-to-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // --- UI Generation ---
+  const toggleBtn = document.createElement('div');
+  toggleBtn.className = 'menu-toggle active';
+  toggleBtn.innerHTML = '<span></span><span></span><span></span>';
+  document.body.appendChild(toggleBtn);
+
+  const topBtn = document.createElement('div');
+  topBtn.className = 'back-to-top';
+  topBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(topBtn);
+
+  // --- State & Layout ---
+  const h1 = document.querySelector('h1');
+  const sub = document.querySelector('.sub');
+  const main = document.querySelector('.main');
+  const isMobile = window.innerWidth <= 768;
+  let isMenuOpen = !isMobile;
+  let isClickScrolling = false;
+  
+  const setMenuState = (isOpen) => {
+    isMenuOpen = isOpen;
+    if (isOpen) {
+      sub.classList.remove('closed');
+      sub.classList.add('open');
+      if(main) main.classList.remove('expanded');
+      if(h1) h1.classList.remove('expanded');
+      toggleBtn.classList.add('active');
+    } else {
+      sub.classList.add('closed');
+      sub.classList.remove('open');
+      if(main) main.classList.add('expanded');
+      if(h1) h1.classList.add('expanded');
+      toggleBtn.classList.remove('active');
+    }
+  };
+  setMenuState(isMenuOpen);
+
+  toggleBtn.addEventListener('click', () => setMenuState(!isMenuOpen));
+
+  // --- Helper: Normalize String for Matching ---
+  // Removes ALL non-alphanumeric chars (including spaces, dots, symbols) and lowercases.
+  // This is the most aggressive normalization to match "1.4.2" with "142" etc.
+  const normalize = (str) => {
+    return (str || '').replace(/[^a-zA-Z0-9\u4e00-\u9faf\u3040-\u309f\u30a0-\u30ff]/g, '').toLowerCase();
+  };
+
+  // --- Helper: Find Target Element from Link ---
+  // Strategy: 
+  // 1. Try ID (exact, decoded, fuzzy)
+  // 2. Try Text Content Matching (exact, fuzzy)
+  const getTargetFromLink = (link) => {
+    const href = link.getAttribute('href');
+    if (!href || !href.startsWith('#')) return null;
+    
+    const rawId = href.substring(1);
+    const linkText = link.textContent;
+    let decodedId = rawId;
+    try { decodedId = decodeURIComponent(rawId); } catch(e){}
+
+    // 1. ID Search
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) return target;
+
+    // 2. Text Content Search (Primary Strategy for Broken IDs)
+    const headers = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    const linkTextNorm = normalize(linkText);
+    const idNorm = normalize(decodedId);
+
+    for (const h of headers) {
+      const hTextNorm = normalize(h.textContent);
+      const hIdNorm = normalize(h.id);
+
+      // Match by Text Content (Exact Normalized)
+      if (hTextNorm === linkTextNorm) return h;
+      
+      // Match by ID (Exact Normalized)
+      if (hIdNorm === idNorm) return h;
+
+      // Partial Match (for tricky cases like "Q5-1..." vs "Q51...")
+      // If one contains the other and length difference is small, it's likely a match
+      if (linkTextNorm.length > 2 && hTextNorm.includes(linkTextNorm)) return h;
+      if (hTextNorm.length > 2 && linkTextNorm.includes(hTextNorm)) return h;
+    }
+    
+    return null;
+  };
+
+  // --- Smooth Scroll Logic ---
+  // Using scrollIntoView for better compatibility with sticky elements/padding
+  const smoothScrollToElement = (element) => {
+    if (!element) return;
+    const headerOffset = 80;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+    // Custom smooth scroll for speed control
+    const startPosition = window.pageYOffset;
+    const distance = offsetPosition - startPosition;
+    const duration = 600; // Duration in ms (smaller = faster)
+    let start = null;
+
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = timestamp - start;
+      const percent = Math.min(progress / duration, 1);
+      
+      // Ease-out cubic function: 1 - pow(1 - x, 3)
+      const ease = 1 - Math.pow(1 - percent, 3);
+      
+      window.scrollTo(0, startPosition + distance * ease);
+
+      if (progress < duration) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  };
+
+  // --- Navigation & TOC Logic ---
+  const tocLinks = document.querySelectorAll('.sub a');
+  const linkToTargetMap = new Map(); // Link -> Target Element
+
+  tocLinks.forEach(link => {
+    const target = getTargetFromLink(link);
+    if (target) {
+      linkToTargetMap.set(link, target);
+      
+      // Assign ID if missing (for potential reverse lookup or stability)
+      if (!target.id) target.id = 'gen-' + Math.random().toString(36).substr(2, 9);
+
+      link.onclick = (e) => {
+        e.preventDefault();
+        if (window.innerWidth <= 768) setMenuState(false);
+
+        isClickScrolling = true;
+
+        document.querySelectorAll('.sub li').forEach(li => li.classList.remove('active'));
+        let cur = link.parentElement;
+        while (cur && (cur.tagName === 'LI' || cur.tagName === 'UL')) {
+          if (cur.tagName === 'LI') cur.classList.add('active');
+          cur = cur.parentElement;
+          if (cur.classList.contains('sub')) break;
+        }
+
+        smoothScrollToElement(target);
+
+        setTimeout(() => { isClickScrolling = false; }, 700);
+      };
+    }
+  });
+
+  // --- Scroll Spy (Intersection Observer) ---
+  const observerCallback = (entries) => {
+    if (isClickScrolling) return;
+
+    const visibleEntries = entries.filter(e => e.isIntersecting);
+    if (visibleEntries.length === 0) return;
+
+    // Sort by vertical position (top) to find the top-most visible header
+    visibleEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    
+    const targetEntry = visibleEntries[0];
+    const targetElement = targetEntry.target;
+
+    // Find corresponding link
+    let activeLink = null;
+    for (const [link, target] of linkToTargetMap.entries()) {
+      if (target === targetElement) {
+        activeLink = link;
+        break;
+      }
+    }
+
+    if (activeLink) {
+      // Remove all active classes
+      document.querySelectorAll('.sub li').forEach(li => li.classList.remove('active'));
+      
+      // Add active to current and parents
+      let current = activeLink.parentElement; // li
+      while (current && (current.tagName === 'LI' || current.tagName === 'UL')) {
+         if (current.tagName === 'LI') current.classList.add('active');
+         current = current.parentElement;
+         if (current.classList.contains('sub')) break;
+      }
+
+      // Auto-scroll sidebar
+      const menuRect = sub.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      if (linkRect.top < menuRect.top + 50 || linkRect.bottom > menuRect.bottom - 50) {
+         activeLink.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  };
+
+  const observer = new IntersectionObserver(observerCallback, {
+    rootMargin: '-10% 0px -70% 0px',
+    threshold: 0 // Trigger as soon as any part is visible
+  });
+
+  // Observe all identified targets
+  linkToTargetMap.forEach(target => observer.observe(target));
+
+  // --- Back to Top ---
+  topBtn.addEventListener('click', () => {
+    // Custom smooth scroll for speed control
+    const startPosition = window.pageYOffset;
+    const distance = -startPosition;
+    const duration = 400; // Duration in ms (smaller = faster)
+    let start = null;
+
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = timestamp - start;
+      const percent = Math.min(progress / duration, 1);
+      
+      const ease = 1 - Math.pow(1 - percent, 3);
+      
+      window.scrollTo(0, startPosition + distance * ease);
+
+      if (progress < duration) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  });
+
+  const handleScroll = () => {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    if (scrollY > 300) {
+      topBtn.classList.add('visible');
+    } else {
+      topBtn.classList.remove('visible');
+    }
+  };
+  
+  window.addEventListener('scroll', handleScroll, { passive: true });
+});
+</script>
+<!-- ▲HTML目次メニュー用スタイル＋JS -->
+<!-- start:サイドメニュー用HTML構造 -->
+<div class="flex-wrap">
+<h1 id="novel-one-%E3%82%B9%E3%82%AD%E3%83%AB%E4%BD%9C%E6%88%90%E3%83%97%E3%83%A9%E3%83%B3"><code>novel-one</code> スキル作成プラン</h1>
+<div class="sub">
+<ul>
+<li><a href="#novel-one-%E3%82%B9%E3%82%AD%E3%83%AB%E4%BD%9C%E6%88%90%E3%83%97%E3%83%A9%E3%83%B3"><code>novel-one</code> スキル作成プラン</a>
+<ul>
+<li><a href="#chapter-1">1. プロジェクトのゴールとスコープ</a>
+<ul>
+<li><a href="#chapter-1-1">ゴール</a></li>
+<li><a href="#chapter-1-2">スキルのスコープ外</a></li>
+<li><a href="#chapter-1-3">体験原則</a></li>
+</ul>
+</li>
+<li><a href="#chapter-2">2. ユーザー確認済みの確定設計判断</a></li>
+<li><a href="#chapter-3">3. 共通執筆ルール・設定情報の取り扱い</a>
+<ul>
+<li><a href="#chapter-3-1">方針</a></li>
+<li><a href="#chapter-3-2">配置</a></li>
+<li><a href="#chapter-3-3">優先順位</a></li>
+</ul>
+</li>
+<li><a href="#chapter-4">4. スキルのディレクトリ構成</a>
+<ul>
+<li><a href="#chapter-4-1">各ファイルの目的（progressive disclosure）</a></li>
+</ul>
+</li>
+<li><a href="#chapter-5">5. メインワークフロー（SKILL.md に集約）</a>
+<ul>
+<li><a href="#chapter-5-1">Phase 0: 起動・スコープ識別</a></li>
+<li><a href="#chapter-5-2">Phase 1: 小説フォルダのセットアップ</a></li>
+<li><a href="#chapter-5-3">Phase 2: バリデーション</a></li>
+<li><a href="#chapter-5-4">Phase 3: 資料読み込み・追加調査確認</a></li>
+<li><a href="#chapter-5-5">Phase 4: 物語方向性の提案</a></li>
+<li><a href="#chapter-5-6">Phase 5: 執筆直前の最終確認</a></li>
+<li><a href="#chapter-5-7">Phase 6: アウトライン生成</a></li>
+<li><a href="#chapter-5-8">Phase 7: 章ごとの執筆（per_chapter_confirm）</a></li>
+<li><a href="#chapter-5-9">Phase 8: 完了処理</a></li>
+</ul>
+</li>
+<li><a href="#chapter-6">6. <code>scripts/count_chars.py</code> 仕様</a></li>
+<li><a href="#chapter-7">7. SKILL.md の design（要点）</a></li>
+<li><a href="#chapter-8">8. ファイル別の主要記載内容（実装時の指針）</a>
+<ul>
+<li><a href="#chapter-8-1"><code>SKILL.md</code></a></li>
+<li><a href="#chapter-8-2"><code>references/common-writing-rules.md</code></a></li>
+<li><a href="#chapter-8-3"><code>references/workflow-detail.md</code></a></li>
+<li><a href="#chapter-8-4"><code>assets/novel-rules-template.md</code></a></li>
+<li><a href="#chapter-8-5"><code>assets/outline-template.md</code></a></li>
+<li><a href="#chapter-8-6"><code>assets/proposal-template.md</code></a></li>
+<li><a href="#chapter-8-7"><code>scripts/count_chars.py</code></a></li>
+</ul>
+</li>
+<li><a href="#chapter-9">9. 実装ステップ（着手後の作業順序）</a></li>
+<li><a href="#chapter-10">10. 【最終フェーズ】要件カバレッジ・チェックリスト</a>
+<ul>
+<li><a href="#chapter-10-1">10.1 メタ要件</a></li>
+<li><a href="#chapter-10-2">10.2 共通設定ファイル</a></li>
+<li><a href="#chapter-10-3">10.3 小説ごとのフォルダ管理</a></li>
+<li><a href="#chapter-10-4">10.4 インプット資料</a></li>
+<li><a href="#chapter-10-5">10.5 バリデーション</a></li>
+<li><a href="#chapter-10-6">10.6 執筆ルール・設定</a></li>
+<li><a href="#chapter-10-7">10.7 物語の進行・表現提案シーケンス</a></li>
+<li><a href="#chapter-10-8">10.8 執筆直前の最終確認シーケンス</a></li>
+<li><a href="#chapter-10-9">10.9 アウトライン生成</a></li>
+<li><a href="#chapter-10-10">10.10 文字数カウント</a></li>
+<li><a href="#chapter-10-11">10.11 アウトプット</a></li>
+<li><a href="#chapter-10-12">10.12 生成小説の中身要件</a></li>
+<li><a href="#chapter-10-13">10.13 備忘録メモ</a></li>
+<li><a href="#chapter-10-14">10.14 スキル作成ベストプラクティス遵守（<code>cursor-skill-manager</code>）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div><!-- end of sub -->
+<div class="main">
+<p>実在の著名人について、伝記的事実をベースに脚色を許容した<strong>エンターテイメント小説</strong>を、Cursor 上で対話的に汎用生成するためのスキルを設計する。本プランは実装着手前の最終設計図であり、最終フェーズに<strong>要件カバレッジ・チェックリスト</strong>を含む。</p>
+<hr>
+<section class="level-1 chapter-1" id="chapter-1">
+<h2 id="1-%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E3%82%B4%E3%83%BC%E3%83%AB%E3%81%A8%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97">1. プロジェクトのゴールとスコープ</h2>
+<section class="level-2 chapter-1-1" id="chapter-1-1">
+<h3 id="%E3%82%B4%E3%83%BC%E3%83%AB">ゴール</h3>
+<ul>
+<li>ユーザーが指定した著名人について、<code>@docs/</code> のイーロン・マスク編サンプルと同等以上の品質・没入感の小説を、汎用的に生成できる Cursor Agent Skill を構築する。</li>
+<li>読者は楽しみながら読み終えた結果、その人物の事実・思想・専門知識を自然に理解できる状態になる。</li>
+</ul>
+</section>
+<section class="level-2 chapter-1-2" id="chapter-1-2">
+<h3 id="%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%AE%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97%E5%A4%96">スキルのスコープ外</h3>
+<ul>
+<li><strong>DeepResearch そのもの</strong> はスキル範囲外（ユーザーが手動実施し、結果ファイルを所定フォルダへ投入する前提）。</li>
+</ul>
+</section>
+<section class="level-2 chapter-1-3" id="chapter-1-3">
+<h3 id="%E4%BD%93%E9%A8%93%E5%8E%9F%E5%89%87">体験原則</h3>
+<ul>
+<li><strong>ユーザーは何も考えなくてよい</strong>：プロンプト工夫不要、対話式で具体的に指示される。</li>
+<li><strong>デフォルト設定優先・固有設定で上書き可</strong>：共通ルールは固定参照ファイル、各小説固有の決定は小説フォルダ直下の固有ルールファイル。</li>
+</ul>
+<hr>
+</section>
+</section><!-- end of chapter-1 -->
+<section class="level-1 chapter-2" id="chapter-2">
+<h2 id="2-%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%A2%BA%E8%AA%8D%E6%B8%88%E3%81%BF%E3%81%AE%E7%A2%BA%E5%AE%9A%E8%A8%AD%E8%A8%88%E5%88%A4%E6%96%AD">2. ユーザー確認済みの確定設計判断</h2>
+<p>下記はすべて、本プラン作成前のユーザー回答に基づく確定事項。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>項目</th>
+<th>決定</th>
+<th>根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>スキル保存場所</td>
+<td><strong>個人スキル</strong> <code>~/.cursor/skills/novel-one/</code></td>
+<td>ユーザー回答「personal」。他ワークスペースから再利用可能。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>章ごとの生成フロー</td>
+<td><strong>1章生成 → 文字数報告 → ユーザー OK で次章へ</strong></td>
+<td>ユーザー回答「per_chapter_confirm」。品質コントロール最重視。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>文字数カウントスクリプト言語</td>
+<td><strong>Python</strong></td>
+<td>ユーザー回答「python」。Windows でも標準的に存在、Markdown 読み込みが平易。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>インターネット追加調査</td>
+<td><strong>AI が必要と判断したら自動使用、参照 URL を出力にログ記録</strong></td>
+<td>ユーザー回答「auto_with_log」。利便性と透明性の両立。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>デフォルト文字数</td>
+<td><strong>1章 3,500〜4,500字 / 全体3〜4万字（中編）</strong></td>
+<td>ユーザー回答「keep_elon_default」。サンプル小説と同条件で再現性を担保。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section><!-- end of chapter-2 -->
+<section class="level-1 chapter-3" id="chapter-3">
+<h2 id="3-%E5%85%B1%E9%80%9A%E5%9F%B7%E7%AD%86%E3%83%AB%E3%83%BC%E3%83%AB%E3%83%BB%E8%A8%AD%E5%AE%9A%E6%83%85%E5%A0%B1%E3%81%AE%E5%8F%96%E3%82%8A%E6%89%B1%E3%81%84">3. 共通執筆ルール・設定情報の取り扱い</h2>
+<section class="level-2 chapter-3-1" id="chapter-3-1">
+<h3 id="%E6%96%B9%E9%87%9D">方針</h3>
+<ul>
+<li>ベースは <code>@docs/小説執筆ルール・設定情報.md</code> を<strong>まずコピー</strong>し、それをスキル用に汎用化する（ユーザー指示「ベースにするのは、『…』。まずはこのファイル自体をコピーしてしまい、それを今回の汎用スキルに最適な状態に訂正していく」に従う）。</li>
+<li>イーロン・マスクに特化した記述（例：『暗闇の蝋燭を護る者』、プレトリア、救済願望と支配欲、調査レポート2点固有名、2026年5月時点の事実、マークの胃薬・エミリーといった<strong>役割を超えた個別キャラ詳細</strong>）は、<strong>削除または汎用記述化</strong>する。</li>
+<li>一方、汎用ルールとして成立する記述（事実との整合性、創作の許可、会話劇重視、ブレ禁止、自然な組み込み、1章あたり文字数規定、自己検証など）は<strong>そのまま継承</strong>する。</li>
+<li>ユーザー指示で<strong>役割と名前が固定</strong>されている下記は、汎用ルールに<strong>verbatim</strong> で組み込む：
+<ul>
+<li>名前：<strong>マーク・レノックス</strong></li>
+<li>役割：<strong>読者の代弁者・観測者。彼との対話を通じて、主人公の個性や専門知識を読者に自然に解説する。</strong></li>
+<li>通常は幼少期は登場しなくてよい等の補足ルール。</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="level-2 chapter-3-2" id="chapter-3-2">
+<h3 id="%E9%85%8D%E7%BD%AE">配置</h3>
+<ul>
+<li>共通ルールファイル：<code>~/.cursor/skills/novel-one/references/common-writing-rules.md</code></li>
+<li>スキル起動時に毎回参照（SKILL.md から <code>references/</code> への 1 段階リンク）。</li>
+</ul>
+</section>
+<section class="level-2 chapter-3-3" id="chapter-3-3">
+<h3 id="%E5%84%AA%E5%85%88%E9%A0%86%E4%BD%8D">優先順位</h3>
+<ol>
+<li><strong>小説ごとの固有設定</strong>（小説フォルダ直下の <code>[コードネーム]_writing-rules.md</code>）が最優先</li>
+<li>その次に <strong>common-writing-rules.md</strong></li>
+<li>その次にAIの一般知識</li>
+</ol>
+<hr>
+</section>
+</section><!-- end of chapter-3 -->
+<section class="level-1 chapter-4" id="chapter-4">
+<h2 id="4-%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%AE%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E6%A7%8B%E6%88%90">4. スキルのディレクトリ構成</h2>
+<pre class="hljs"><code><div>~/.cursor/skills/novel-one/
+├── SKILL.md                              # 起動指示・ワークフロー全体オーケストレーション
+├── references/
+│   ├── common-writing-rules.md           # 共通執筆ルール・設定情報（汎用化版・常時参照）
+│   └── workflow-detail.md                # フェーズごとの詳細手順・対話テンプレ（必要時のみ参照）
+├── assets/
+│   ├── novel-rules-template.md           # 小説固有ルール・設定ファイルのテンプレ
+│   ├── outline-template.md               # アウトライン Markdown テンプレ
+│   └── proposal-template.md              # 物語方向性「複数案+融合案」提示用テンプレ
+└── scripts/
+    └── count_chars.py                    # 章 Markdown の文字数カウント (Python)
+</div></code></pre>
+<section class="level-2 chapter-4-1" id="chapter-4-1">
+<h3 id="%E5%90%84%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E7%9B%AE%E7%9A%84progressive-disclosure">各ファイルの目的（progressive disclosure）</h3>
+<ul>
+<li><strong>SKILL.md（500行以内）</strong>：起動直後のオーケストレーション・フェーズ進行・主要ルール集約。</li>
+<li><strong>references/common-writing-rules.md</strong>：起動時に常時参照される共通ルールの本体。</li>
+<li><strong>references/workflow-detail.md</strong>：各フェーズの具体的対話例・分岐パターン（必要時のみ参照、容量節約のため）。</li>
+<li><strong>assets/*</strong>：実際に生成物のテンプレートとして読み込んで複製・改変するソース。</li>
+<li><strong>scripts/count_chars.py</strong>：実行型ユーティリティ。<code>--help</code> 実装、Markdown ファイルパスを引数で受け取り標準出力に文字数を返す。</li>
+</ul>
+<hr>
+</section>
+</section><!-- end of chapter-4 -->
+<section class="level-1 chapter-5" id="chapter-5">
+<h2 id="5-%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BCskillmd-%E3%81%AB%E9%9B%86%E7%B4%84">5. メインワークフロー（SKILL.md に集約）</h2>
+<p>スキル起動時に下記フェーズで進む。<strong>各フェーズの開始時に必ず判断根拠を明示</strong>するルールを SKILL.md に明記する。</p>
+<section class="level-2 chapter-5-1" id="chapter-5-1">
+<h3 id="phase-0-%E8%B5%B7%E5%8B%95%E3%83%BB%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97%E8%AD%98%E5%88%A5">Phase 0: 起動・スコープ識別</h3>
+<ul>
+<li>ユーザーの指示から「新規小説作成」か「既存小説への作業継続」かを判定。</li>
+<li>既存フォルダ指定がある場合、その小説フォルダ配下の <code>input/</code> <code>output/</code> 状態を確認。</li>
+<li>既存の小説固有ルールファイルがあれば優先参照。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-2" id="chapter-5-2">
+<h3 id="phase-1-%E5%B0%8F%E8%AA%AC%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E3%81%AE%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97">Phase 1: 小説フォルダのセットアップ</h3>
+<ul>
+<li>新規の場合、ワークスペース直下に <code>YYYYMMDD_[コードネーム未定]</code> フォルダを作成（または既に手動作成済みなら検出のみ）。</li>
+<li><code>[コードネーム未定]</code> は方向性決定後にリネーム（ユーザーに半角英数コードネームを提案・承認）。</li>
+<li><code>input/</code>、<code>output/</code> を作成（既に存在する場合はスキップ）。</li>
+<li><strong>ユーザー手動セットアップでの起動互換</strong>：ユーザーが事前に <code>YYYYMMDD_xxx/input/</code> を作って資料を置いた状態でフォルダ指定起動した場合も、検出して滞りなく次フェーズへ進む。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-3" id="chapter-5-3">
+<h3 id="phase-2-%E3%83%90%E3%83%AA%E3%83%87%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">Phase 2: バリデーション</h3>
+<ul>
+<li><code>input/</code> 配下に小説素材ファイル（DeepResearch 結果など）が<strong>最低1個</strong>あるかチェック。</li>
+<li>ゼロ件なら<strong>中断</strong>し、ユーザーに「<code>input/</code> に資料ファイルを置いてください」と明示。</li>
+<li>1個以上ある場合でも、各ファイルを読み込み、量と内容を評価。条件を満たす小説を執筆するのに<strong>情報が不足</strong>と判断したら、何が足りないかを示して<strong>中断</strong>してユーザーに伝える。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-4" id="chapter-5-4">
+<h3 id="phase-3-%E8%B3%87%E6%96%99%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%BB%E8%BF%BD%E5%8A%A0%E8%AA%BF%E6%9F%BB%E7%A2%BA%E8%AA%8D">Phase 3: 資料読み込み・追加調査確認</h3>
+<ul>
+<li><code>input/</code> 配下の全ファイル（複数可）を読み込んで内容を要約。</li>
+<li>不足箇所・深堀りしたい論点があれば、<code>WebSearch</code> / <code>WebFetch</code> で補完（参照 URL を後で <code>output/research-log.md</code> に記録）。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-5" id="chapter-5-5">
+<h3 id="phase-4-%E7%89%A9%E8%AA%9E%E6%96%B9%E5%90%91%E6%80%A7%E3%81%AE%E6%8F%90%E6%A1%88">Phase 4: 物語方向性の提案</h3>
+<ul>
+<li><code>assets/proposal-template.md</code> をベースに、<strong>複数案（最低3案）+ 全融合案</strong>をチャットに提示。</li>
+<li>各案について「視点・テーマ軸・トーン・特徴・メリット・デメリット」を含める。</li>
+<li>「どの案を選ぶべきかユーザーが判断するのを助けるポイント」を必ず併記。</li>
+<li>方針決定後、<code>assets/novel-rules-template.md</code> を複製して小説フォルダ直下に <code>[コードネーム]_writing-rules.md</code> を新規作成（既存なら更新）。</li>
+<li>このタイミングで<strong>コードネーム</strong>を確定し、<code>YYYYMMDD_[コードネーム]</code> にフォルダリネーム。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-6" id="chapter-5-6">
+<h3 id="phase-5-%E5%9F%B7%E7%AD%86%E7%9B%B4%E5%89%8D%E3%81%AE%E6%9C%80%E7%B5%82%E7%A2%BA%E8%AA%8D">Phase 5: 執筆直前の最終確認</h3>
+<ul>
+<li>コアテーマ・視点（三人称一元視点など）・1章あたりの文字数・全体ボリューム・章数目安・マーク・レノックスの登場タイミング設定などをチャット欄に整理して提示し、ユーザーの最終 OK を取る。</li>
+<li>変更指示があれば固有ルールファイルに反映。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-7" id="chapter-5-7">
+<h3 id="phase-6-%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%82%A4%E3%83%B3%E7%94%9F%E6%88%90">Phase 6: アウトライン生成</h3>
+<ul>
+<li><code>assets/outline-template.md</code> ベースで章構成と各章概要を生成し、<code>output/outline.md</code> に出力。</li>
+<li>ユーザーレビュー → 修正反映ループ。OK が出たら次フェーズへ。</li>
+</ul>
+</section>
+<section class="level-2 chapter-5-8" id="chapter-5-8">
+<h3 id="phase-7-%E7%AB%A0%E3%81%94%E3%81%A8%E3%81%AE%E5%9F%B7%E7%AD%86perchapterconfirm">Phase 7: 章ごとの執筆（per_chapter_confirm）</h3>
+<ol>
+<li>第N章 Markdown を <code>output/chapter-NN.md</code> に生成。</li>
+<li>即座に <code>scripts/count_chars.py output/chapter-NN.md</code> を実行し、結果をチャットに表示。</li>
+<li>文字数が <strong>3,500字を下回っていれば自動で加筆・再生成</strong>（共通ルールの絶対条件）。</li>
+<li>ユーザーに「この章は OK ですか？修正希望ありますか？次章へ進みますか？」と確認。</li>
+<li>OK が出たら次章へ。修正指示があれば反映してループ。</li>
+<li>全章完了まで繰り返す。</li>
+</ol>
+</section>
+<section class="level-2 chapter-5-9" id="chapter-5-9">
+<h3 id="phase-8-%E5%AE%8C%E4%BA%86%E5%87%A6%E7%90%86">Phase 8: 完了処理</h3>
+<ul>
+<li><code>output/research-log.md</code> にネット調査の参照 URL を記録（使用した場合のみ）。</li>
+<li>全体の文字数集計をチャット報告。</li>
+<li>必要に応じて <code>output/README.md</code> 的なインデックスを生成。</li>
+</ul>
+<hr>
+</section>
+</section><!-- end of chapter-5 -->
+<section class="level-1 chapter-6" id="chapter-6">
+<h2 id="6-scriptscountcharspy-%E4%BB%95%E6%A7%98">6. <code>scripts/count_chars.py</code> 仕様</h2>
+<ul>
+<li>引数：1つ以上の Markdown ファイルパス。</li>
+<li><code>--help</code> 実装（cursor-skill-manager のルール準拠）。</li>
+<li>出力：標準出力に JSON 形式（<code>{&quot;file&quot;: ..., &quot;chars_total&quot;: ..., &quot;chars_no_whitespace&quot;: ...}</code> の配列）。<code>stderr</code> に診断情報。</li>
+<li>カウント対象：本文の純粋な文字数（Markdown 記法・改行・空白を除いたカウントと、含めたカウントの両方）。</li>
+<li>例外時は明示的なエラーメッセージで終了コード非ゼロ。</li>
+</ul>
+<hr>
+</section><!-- end of chapter-6 -->
+<section class="level-1 chapter-7" id="chapter-7">
+<h2 id="7-skillmd-%E3%81%AE-design%E8%A6%81%E7%82%B9">7. SKILL.md の design（要点）</h2>
+<ul>
+<li><code>name: novel-one</code></li>
+<li><code>description</code> は三人称・1024字以内で、WHAT + WHEN + 日本語トリガーキーワードを含む。例：「特定の著名人について、伝記的事実をベースに脚色を許容したエンターテイメント小説を対話的に生成する」「『〇〇の小説を書いて』『novel-one』『人物名+小説生成』などの指示を受けたときに使用する」。</li>
+<li><code>disable-model-invocation</code> は <strong>false</strong>（自動起動を許可。ユーザー要望「何も考えなくても起動」を最優先）。</li>
+<li>本文は 500 行以内、用語統一、Windows パス禁止、Claude Code 固有記法禁止。</li>
+<li>**重要ルール「判断には必ず根拠を明記、根拠がない場合はユーザーに確認」**を SKILL.md 冒頭に明示。</li>
+<li>末尾に <strong>備忘録セクション</strong>（この仕組みを作ったきっかけメモ）を含める。</li>
+</ul>
+<hr>
+</section><!-- end of chapter-7 -->
+<section class="level-1 chapter-8" id="chapter-8">
+<h2 id="8-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%88%A5%E3%81%AE%E4%B8%BB%E8%A6%81%E8%A8%98%E8%BC%89%E5%86%85%E5%AE%B9%E5%AE%9F%E8%A3%85%E6%99%82%E3%81%AE%E6%8C%87%E9%87%9D">8. ファイル別の主要記載内容（実装時の指針）</h2>
+<section class="level-2 chapter-8-1" id="chapter-8-1">
+<h3 id="skillmd"><code>SKILL.md</code></h3>
+<ul>
+<li>フロントマター</li>
+<li>概要・体験原則</li>
+<li>起動時のフェーズ進行（上述 Phase 0〜8）</li>
+<li>共通ルール参照指示</li>
+<li>ファイル構成図</li>
+<li>備忘録メモ</li>
+</ul>
+</section>
+<section class="level-2 chapter-8-2" id="chapter-8-2">
+<h3 id="referencescommon-writing-rulesmd"><code>references/common-writing-rules.md</code></h3>
+<ul>
+<li>目的、コアテーマの考え方（汎用化）</li>
+<li>視点・アプローチ・テンポ感（汎用）</li>
+<li>主要キャラクター設定の方針（<strong>マーク・レノックスの verbatim 設定を含む</strong>）</li>
+<li>表現・描写の厳格ルール（積極的な創作の許可、事実との整合性、会話劇重視、ブレ禁止、事実羅列禁止）</li>
+<li>ボリューム・文字数の絶対条件（1章3,500〜4,500、全体3〜4万）</li>
+<li>背景知識の自然な組み込みルール、専門用語の解説ルール</li>
+</ul>
+</section>
+<section class="level-2 chapter-8-3" id="chapter-8-3">
+<h3 id="referencesworkflow-detailmd"><code>references/workflow-detail.md</code></h3>
+<ul>
+<li>各フェーズの対話例・分岐ケース・ユーザー質問テンプレ。</li>
+</ul>
+</section>
+<section class="level-2 chapter-8-4" id="chapter-8-4">
+<h3 id="assetsnovel-rules-templatemd"><code>assets/novel-rules-template.md</code></h3>
+<ul>
+<li>小説固有のルール・設定ファイルのひな形（コアテーマ、視点、登場人物、文字数、章数、ネット調査ログ欄など）。</li>
+</ul>
+</section>
+<section class="level-2 chapter-8-5" id="chapter-8-5">
+<h3 id="assetsoutline-templatemd"><code>assets/outline-template.md</code></h3>
+<ul>
+<li>章構成テーブル＋各章概要セクションのテンプレ。</li>
+</ul>
+</section>
+<section class="level-2 chapter-8-6" id="chapter-8-6">
+<h3 id="assetsproposal-templatemd"><code>assets/proposal-template.md</code></h3>
+<ul>
+<li>「複数案＋融合案」の提示フォーマット。</li>
+</ul>
+</section>
+<section class="level-2 chapter-8-7" id="chapter-8-7">
+<h3 id="scriptscountcharspy"><code>scripts/count_chars.py</code></h3>
+<ul>
+<li>上記6章の仕様で実装。</li>
+</ul>
+<hr>
+</section>
+</section><!-- end of chapter-8 -->
+<section class="level-1 chapter-9" id="chapter-9">
+<h2 id="9-%E5%AE%9F%E8%A3%85%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E7%9D%80%E6%89%8B%E5%BE%8C%E3%81%AE%E4%BD%9C%E6%A5%AD%E9%A0%86%E5%BA%8F">9. 実装ステップ（着手後の作業順序）</h2>
+<ol>
+<li><code>~/.cursor/skills/novel-one/</code> のディレクトリ・サブフォルダを作成。</li>
+<li><code>references/common-writing-rules.md</code> を <code>@docs/小説執筆ルール・設定情報.md</code> のコピーから作成し、イーロン特化記述を汎用化。</li>
+<li><code>SKILL.md</code> を執筆。</li>
+<li><code>references/workflow-detail.md</code> を執筆。</li>
+<li><code>assets/</code> 配下のテンプレ3種を作成。</li>
+<li><code>scripts/count_chars.py</code> を実装。</li>
+<li>最終フェーズ：本ドキュメント 10章のチェックリストで全要件カバレッジを確認。</li>
+</ol>
+<hr>
+</section><!-- end of chapter-9 -->
+<section class="level-1 chapter-10" id="chapter-10">
+<h2 id="10-%E6%9C%80%E7%B5%82%E3%83%95%E3%82%A7%E3%83%BC%E3%82%BA%E8%A6%81%E4%BB%B6%E3%82%AB%E3%83%90%E3%83%AC%E3%83%83%E3%82%B8%E3%83%BB%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88">10. 【最終フェーズ】要件カバレッジ・チェックリスト</h2>
+<p>ユーザーからの依頼テキストに含まれる全要件が、完成スキルにもれなく反映されているかを最後に必ず確認する。</p>
+<section class="level-2 chapter-10-1" id="chapter-10-1">
+<h3 id="101-%E3%83%A1%E3%82%BF%E8%A6%81%E4%BB%B6">10.1 メタ要件</h3>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">スキル名は </label><code>novel-one</code></li>
+<li><input type="checkbox" id="checkbox1"><label for="checkbox1">個人スキルとして </label><code>~/.cursor/skills/novel-one/</code> に配置</li>
+<li><input type="checkbox" id="checkbox2"><label for="checkbox2">スキル発動時、ユーザーが指示方法やプロンプト工夫を考えなくても動くこと</label></li>
+<li><input type="checkbox" id="checkbox3"><label for="checkbox3">ユーザーアクションが必要なときは対話式で具体的に指示すること</label></li>
+<li><input type="checkbox" id="checkbox4"><label for="checkbox4">あらゆる判断時に</label><strong>根拠を明記</strong>する旨が SKILL.md に明示されている</li>
+<li><input type="checkbox" id="checkbox5"><label for="checkbox5">根拠がない場合は</label><strong>ユーザーに相談</strong>する旨が明示されている</li>
+</ul>
+</section>
+<section class="level-2 chapter-10-2" id="chapter-10-2">
+<h3 id="102-%E5%85%B1%E9%80%9A%E8%A8%AD%E5%AE%9A%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB">10.2 共通設定ファイル</h3>
+<ul>
+<li><input type="checkbox" id="checkbox6"><label for="checkbox6"></label><code>references/common-writing-rules.md</code> が存在</li>
+<li><input type="checkbox" id="checkbox7"><label for="checkbox7">元ファイル（</label><code>@docs/小説執筆ルール・設定情報.md</code>）をベースにコピー→汎用化したものになっている</li>
+<li><input type="checkbox" id="checkbox8"><label for="checkbox8">イーロン・マスク特化記述（『暗闇の蝋燭…』、プレトリア、マークの胃薬・娘エミリー個別設定、2レポート名、2026年5月固定の事実、コアテーマ「救済願望と支配欲」など）が</label><strong>削除または汎用化</strong>されている</li>
+<li><input type="checkbox" id="checkbox9"><label for="checkbox9">スキル発動時に常時遵守されるよう SKILL.md から参照されている</label></li>
+<li><input type="checkbox" id="checkbox10"><label for="checkbox10">ユーザー固有指示が共通設定より優先される旨が明記されている</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-3" id="chapter-10-3">
+<h3 id="103-%E5%B0%8F%E8%AA%AC%E3%81%94%E3%81%A8%E3%81%AE%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E7%AE%A1%E7%90%86">10.3 小説ごとのフォルダ管理</h3>
+<ul>
+<li><input type="checkbox" id="checkbox11"><label for="checkbox11">ワークスペース直下に </label><code>YYYYMMDD_[コードネーム]</code> フォルダを作成</li>
+<li><input type="checkbox" id="checkbox12"><label for="checkbox12">コードネーム未定の状態でも作成可能、確定後にリネーム</label></li>
+<li><input type="checkbox" id="checkbox13"><label for="checkbox13">小説固有の執筆ルール・設定ファイルが小説フォルダ直下に作られる</label></li>
+<li><input type="checkbox" id="checkbox14"><label for="checkbox14"></label><code>input/</code> と <code>output/</code> を小説フォルダ配下に作成</li>
+<li><input type="checkbox" id="checkbox15"><label for="checkbox15">ユーザーが手動で小説フォルダ・input/output を作り、input に資料を置いてから起動しても動作する</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-4" id="chapter-10-4">
+<h3 id="104-%E3%82%A4%E3%83%B3%E3%83%97%E3%83%83%E3%83%88%E8%B3%87%E6%96%99">10.4 インプット資料</h3>
+<ul>
+<li><input type="checkbox" id="checkbox16"><label for="checkbox16">全インプットを </label><code>/input/</code> 配下に置くルールが明記</li>
+<li><input type="checkbox" id="checkbox17"><label for="checkbox17">DeepResearch 結果に限らずあらゆる資料を同じ場所に置く旨が明記</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-5" id="chapter-10-5">
+<h3 id="105-%E3%83%90%E3%83%AA%E3%83%87%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">10.5 バリデーション</h3>
+<ul>
+<li><input type="checkbox" id="checkbox18"><label for="checkbox18">input に最低1ファイルない場合は中断＆ユーザー通知</label></li>
+<li><input type="checkbox" id="checkbox19"><label for="checkbox19">ファイルがあっても情報量が不足なら中断＆ユーザー通知</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-6" id="chapter-10-6">
+<h3 id="106-%E5%9F%B7%E7%AD%86%E3%83%AB%E3%83%BC%E3%83%AB%E3%83%BB%E8%A8%AD%E5%AE%9A">10.6 執筆ルール・設定</h3>
+<ul>
+<li><input type="checkbox" id="checkbox20"><label for="checkbox20">指定がなければ共通ルール（汎用化版）デフォルトで生成</label></li>
+<li><input type="checkbox" id="checkbox21"><label for="checkbox21">ネット検索による補完が許可されており、参照 URL を出力にログ記録</label></li>
+<li><input type="checkbox" id="checkbox22"><label for="checkbox22">ユーザー固有指示があれば小説固有ルールファイルを新規作成または更新して反映</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-7" id="chapter-10-7">
+<h3 id="107-%E7%89%A9%E8%AA%9E%E3%81%AE%E9%80%B2%E8%A1%8C%E3%83%BB%E8%A1%A8%E7%8F%BE%E6%8F%90%E6%A1%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9">10.7 物語の進行・表現提案シーケンス</h3>
+<ul>
+<li><input type="checkbox" id="checkbox23"><label for="checkbox23">複数提案（最低3案）を生成</label></li>
+<li><input type="checkbox" id="checkbox24"><label for="checkbox24">各提案に視点・特徴・メリット・デメリット</label></li>
+<li><input type="checkbox" id="checkbox25"><label for="checkbox25"></label><strong>全提案を融合させた案</strong>も必ず用意</li>
+<li><input type="checkbox" id="checkbox26"><label for="checkbox26">ユーザー判断を助けるポイントを併記</label></li>
+<li><input type="checkbox" id="checkbox27"><label for="checkbox27">決定事項を小説固有ルールファイルに反映</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-8" id="chapter-10-8">
+<h3 id="108-%E5%9F%B7%E7%AD%86%E7%9B%B4%E5%89%8D%E3%81%AE%E6%9C%80%E7%B5%82%E7%A2%BA%E8%AA%8D%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9">10.8 執筆直前の最終確認シーケンス</h3>
+<ul>
+<li><input type="checkbox" id="checkbox28"><label for="checkbox28">コアテーマ・視点・1章あたり文字数などを提示して最終OKを取る</label></li>
+<li><input type="checkbox" id="checkbox29"><label for="checkbox29">変更要望はルールファイルに反映</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-9" id="chapter-10-9">
+<h3 id="109-%E3%82%A2%E3%82%A6%E3%83%88%E3%83%A9%E3%82%A4%E3%83%B3%E7%94%9F%E6%88%90">10.9 アウトライン生成</h3>
+<ul>
+<li><input type="checkbox" id="checkbox30"><label for="checkbox30">章構成と各章概要を生成して </label><code>output/</code> に出力</li>
+<li><input type="checkbox" id="checkbox31"><label for="checkbox31">ユーザー変更指示反映ループ</label></li>
+<li><input type="checkbox" id="checkbox32"><label for="checkbox32">OK 後に小説本文の生成へ進む</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-10" id="chapter-10-10">
+<h3 id="1010-%E6%96%87%E5%AD%97%E6%95%B0%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88">10.10 文字数カウント</h3>
+<ul>
+<li><input type="checkbox" id="checkbox33"><label for="checkbox33"></label><code>scripts/count_chars.py</code> （Python）が存在</li>
+<li><input type="checkbox" id="checkbox34"><label for="checkbox34">章生成ごとに実行し結果をチャット表示</label></li>
+<li><input type="checkbox" id="checkbox35"><label for="checkbox35">3,500字を下回ったら加筆・再生成</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-11" id="chapter-10-11">
+<h3 id="1011-%E3%82%A2%E3%82%A6%E3%83%88%E3%83%97%E3%83%83%E3%83%88">10.11 アウトプット</h3>
+<ul>
+<li><input type="checkbox" id="checkbox36"><label for="checkbox36">小説固有ルール → 小説フォルダ直下</label></li>
+<li><input type="checkbox" id="checkbox37"><label for="checkbox37">アウトライン → </label><code>output/</code></li>
+<li><input type="checkbox" id="checkbox38"><label for="checkbox38">章ごとの本文 Markdown → </label><code>output/</code></li>
+<li><input type="checkbox" id="checkbox39"><label for="checkbox39">必要に応じてネット調査参照 URL ログを </label><code>output/</code> に出力</li>
+</ul>
+</section>
+<section class="level-2 chapter-10-12" id="chapter-10-12">
+<h3 id="1012-%E7%94%9F%E6%88%90%E5%B0%8F%E8%AA%AC%E3%81%AE%E4%B8%AD%E8%BA%AB%E8%A6%81%E4%BB%B6">10.12 生成小説の中身要件</h3>
+<ul>
+<li><input type="checkbox" id="checkbox40"><label for="checkbox40">対象は著名人（情報量が十分な人物）であることをスキルがチェック</label></li>
+<li><input type="checkbox" id="checkbox41"><label for="checkbox41">ターニングポイントだけでなく思想が垣間見える小エピソードも組み込む</label></li>
+<li><input type="checkbox" id="checkbox42"><label for="checkbox42">会話劇・人間関係の機微を重視</label></li>
+<li><input type="checkbox" id="checkbox43"><label for="checkbox43">影響を与えた人物を登場人物として積極登場</label></li>
+<li><input type="checkbox" id="checkbox44"><label for="checkbox44">創作許可（事実と矛盾しない範囲、性格・価値観の魅力化）</label></li>
+<li><input type="checkbox" id="checkbox45"><label for="checkbox45">キャラクターの一貫性（特別な理由がない限り）</label></li>
+<li><input type="checkbox" id="checkbox46"><label for="checkbox46"></label><strong>架空の代弁者「マーク・レノックス」を必ず登場</strong>（名前・役割は verbatim）</li>
+<li><input type="checkbox" id="checkbox47"><label for="checkbox47">主人公の境遇に応じた近接配置（側近・親友・幼馴染・アンドロイドなど）</label></li>
+<li><input type="checkbox" id="checkbox48"><label for="checkbox48">通常は幼少期に登場させなくてよい旨を共通ルールに記載</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-13" id="chapter-10-13">
+<h3 id="1013-%E5%82%99%E5%BF%98%E9%8C%B2%E3%83%A1%E3%83%A2">10.13 備忘録メモ</h3>
+<ul>
+<li><input type="checkbox" id="checkbox49"><label for="checkbox49">スキルファイルのどこかに「この仕組みを作るきっかけ」が備忘録として記載されている</label></li>
+</ul>
+</section>
+<section class="level-2 chapter-10-14" id="chapter-10-14">
+<h3 id="1014-%E3%82%B9%E3%82%AD%E3%83%AB%E4%BD%9C%E6%88%90%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9%E9%81%B5%E5%AE%88cursor-skill-manager">10.14 スキル作成ベストプラクティス遵守（<code>cursor-skill-manager</code>）</h3>
+<ul>
+<li><input type="checkbox" id="checkbox50"><label for="checkbox50">SKILL.md 500行以内</label></li>
+<li><input type="checkbox" id="checkbox51"><label for="checkbox51">description が三人称・WHAT+WHEN・日本語トリガー含む・1024字以内</label></li>
+<li><input type="checkbox" id="checkbox52"><label for="checkbox52">用語統一</label></li>
+<li><input type="checkbox" id="checkbox53"><label for="checkbox53">参照ファイルは1段階リンク</label></li>
+<li><input type="checkbox" id="checkbox54"><label for="checkbox54">Windows パス・Claude Code 固有記法なし</label></li>
+<li><input type="checkbox" id="checkbox55"><label for="checkbox55">scripts に </label><code>--help</code> 実装、エラーメッセージ明確、インタラクティブプロンプトなし</li>
+</ul>
+<hr>
+<p>以上を満たした状態でスキル一式を完成させる。</p>
+</section>
+</section><!-- end of chapter-10 -->
+</div><!-- end of main -->
+</div><!-- end of flex-wrap -->
+<!-- end:サイドメニュー用HTML構造 -->
+
+</body>
+</html>

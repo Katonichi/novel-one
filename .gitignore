@@ -1,0 +1,19 @@
+.env
+.env.*
+*.local
+
+commit_message.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

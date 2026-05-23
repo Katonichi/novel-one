@@ -1,0 +1,427 @@
+<!-- md_with_navi_style.html: サイドバー目次ナビ用スタイル＋JS。共通スタイルは md_common_markdown_style.html（スクリプトが先に連結） -->
+
+<!-- ▼HTML目次メニュー用スタイル＋JS -->
+<style>
+/* CSS Reset & Basics（HTMLメニュー用CSS） */
+:root { --sidebar-width: 420px; --main-max-width: 1520px; --primary-color: #2563eb; --text-color: #334155; --bg-color: #ffffff; --sidebar-bg: #ffffff; }
+
+/* Force Reset html/body to override style.css */
+html { 
+  scroll-behavior: auto !important; /* JS handles smooth scroll to avoid conflict */
+  max-width: none !important; 
+  margin: 0 !important; 
+  padding: 0 !important;
+  width: 100%;
+}
+body { 
+  margin: 0 !important; 
+  padding: 0 !important; 
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; 
+  color: var(--text-color); 
+  background: var(--bg-color); 
+  line-height: 1.6; 
+  overflow-x: hidden; 
+  width: 100%;
+  max-width: none !important;
+}
+* { box-sizing: border-box; }
+
+/* Sidebar (.sub) */
+.sub {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+  z-index: 100;
+  padding: 62px 20px 40px; /* Top padding for toggle button */
+  transform: translateX(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.02);
+}
+.sub.closed { transform: translateX(calc(var(--sidebar-width) * -1)); }
+
+/* Sidebar Content Styles */
+.sub h2 { font-size: 1.25rem; margin: 0 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+.sub ul { list-style: none; padding: 0; margin: 0; }
+.sub ul ul { padding-left: 1.2rem; margin-top: 0.25rem; }
+.sub li {  }
+.sub li  {
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+}
+/* 目次タイトル */
+.sub>ul>li>a  {
+  margin-bottom: 1em;
+}
+/* 最上位レベル */
+.sub>ul>li>ul>li>a  {
+  font-weight: bold;
+  font-size: 1rem;
+  background: #d2d8e0;
+  padding: 0.7rem 0.8rem 0.5rem;
+}
+/* 二階層レベル */
+.sub>ul>li>ul>li>ul>li>a  {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.sub a {
+  display: block; padding: 0.4rem 0.8rem 0.3rem;
+  text-decoration: none; 
+  /* color: #64748b; */
+  color: #34445b;
+  font-size: 0.9rem; border-radius:3px;
+  transition: all 0.1s ease;
+  border-left: 3px solid transparent;
+  background: #F4F6F8; 
+  line-height: 1.3;
+}
+.sub a:focus { 
+  outline: none;
+}
+.sub a:active { 
+    position: relative;
+    top: 1px;
+}
+.sub a:hover { 
+  background: #e3f0ff; color: var(--primary-color);
+  /* color: #0f172a;  */
+}
+.sub li.active > a {
+  background: #eff6ff; color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* h1 */
+h1 {
+  margin-left: var(--sidebar-width);
+  padding: 5px 20px 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Main Content (.main) */
+.main {
+  max-width: var(--main-max-width);
+  /* Default state: pushed by sidebar */
+  margin-left: var(--sidebar-width);
+  padding: 0 60px 40px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Centering Logic for Wide Screens */
+@media (min-width: 1550px) { /* 1100px (main) + 420px (sidebar) + padding buffer */
+  .main {
+    /* Center in the remaining space: (100vw - sidebar) / 2 - (main / 2) + sidebar 
+       = 50vw - 210 + 420 - 550 = 50vw - 340 ... complicated.
+       
+       Easier:
+       margin-left: auto; margin-right: auto;
+       But we need to respect the sidebar space.
+       
+       Method: 
+       padding-left: sidebar-width (on body or wrapper) and main is centered? 
+       No, sidebar is fixed.
+       
+       We can set margin-left to:
+       calc(var(--sidebar-width) + (100vw - var(--sidebar-width) - var(--main-max-width)) / 2)
+    */
+    margin-left: calc(var(--sidebar-width) + max(0px, (100vw - var(--sidebar-width) - var(--main-max-width)) / 2));
+    margin-right: auto; /* Ensure right margin is auto to balance if needed, though formula handles left */
+  }
+}
+
+h1.expanded    { margin-left: 0; padding-left: 80px;}
+.main.expanded { 
+  margin-left: auto !important; 
+  margin-right: auto !important; 
+  max-width: var(--main-max-width);
+}
+
+/* Toggle Button */
+.menu-toggle {
+  position: fixed; top: 7px; left: 18px;
+  width: 44px; height: 44px;
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 8px; cursor: pointer;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  gap: 5px; z-index: 1000;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+.menu-toggle:hover { background: #f8fafc; transform: translateY(-1px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+.menu-toggle span {
+  display: block; width: 20px; height: 2px;
+  background: #334155; border-radius: 2px;
+  transition: all 0.3s ease;
+}
+/* Toggle Active State */
+.menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed; bottom: 30px; right: 30px;
+  width: 50px; height: 50px;
+  background: var(--primary-color); color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  z-index: 9999;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4); }
+.back-to-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // --- UI Generation ---
+  const toggleBtn = document.createElement('div');
+  toggleBtn.className = 'menu-toggle active';
+  toggleBtn.innerHTML = '<span></span><span></span><span></span>';
+  document.body.appendChild(toggleBtn);
+
+  const topBtn = document.createElement('div');
+  topBtn.className = 'back-to-top';
+  topBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(topBtn);
+
+  // --- State & Layout ---
+  const h1 = document.querySelector('h1');
+  const sub = document.querySelector('.sub');
+  const main = document.querySelector('.main');
+  const isMobile = window.innerWidth <= 768;
+  let isMenuOpen = !isMobile;
+  let isClickScrolling = false;
+  
+  const setMenuState = (isOpen) => {
+    isMenuOpen = isOpen;
+    if (isOpen) {
+      sub.classList.remove('closed');
+      sub.classList.add('open');
+      if(main) main.classList.remove('expanded');
+      if(h1) h1.classList.remove('expanded');
+      toggleBtn.classList.add('active');
+    } else {
+      sub.classList.add('closed');
+      sub.classList.remove('open');
+      if(main) main.classList.add('expanded');
+      if(h1) h1.classList.add('expanded');
+      toggleBtn.classList.remove('active');
+    }
+  };
+  setMenuState(isMenuOpen);
+
+  toggleBtn.addEventListener('click', () => setMenuState(!isMenuOpen));
+
+  // --- Helper: Normalize String for Matching ---
+  // Removes ALL non-alphanumeric chars (including spaces, dots, symbols) and lowercases.
+  // This is the most aggressive normalization to match "1.4.2" with "142" etc.
+  const normalize = (str) => {
+    return (str || '').replace(/[^a-zA-Z0-9\u4e00-\u9faf\u3040-\u309f\u30a0-\u30ff]/g, '').toLowerCase();
+  };
+
+  // --- Helper: Find Target Element from Link ---
+  // Strategy: 
+  // 1. Try ID (exact, decoded, fuzzy)
+  // 2. Try Text Content Matching (exact, fuzzy)
+  const getTargetFromLink = (link) => {
+    const href = link.getAttribute('href');
+    if (!href || !href.startsWith('#')) return null;
+    
+    const rawId = href.substring(1);
+    const linkText = link.textContent;
+    let decodedId = rawId;
+    try { decodedId = decodeURIComponent(rawId); } catch(e){}
+
+    // 1. ID Search
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) return target;
+
+    // 2. Text Content Search (Primary Strategy for Broken IDs)
+    const headers = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    const linkTextNorm = normalize(linkText);
+    const idNorm = normalize(decodedId);
+
+    for (const h of headers) {
+      const hTextNorm = normalize(h.textContent);
+      const hIdNorm = normalize(h.id);
+
+      // Match by Text Content (Exact Normalized)
+      if (hTextNorm === linkTextNorm) return h;
+      
+      // Match by ID (Exact Normalized)
+      if (hIdNorm === idNorm) return h;
+
+      // Partial Match (for tricky cases like "Q5-1..." vs "Q51...")
+      // If one contains the other and length difference is small, it's likely a match
+      if (linkTextNorm.length > 2 && hTextNorm.includes(linkTextNorm)) return h;
+      if (hTextNorm.length > 2 && linkTextNorm.includes(hTextNorm)) return h;
+    }
+    
+    return null;
+  };
+
+  // --- Smooth Scroll Logic ---
+  // Using scrollIntoView for better compatibility with sticky elements/padding
+  const smoothScrollToElement = (element) => {
+    if (!element) return;
+    const headerOffset = 80;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+    // Custom smooth scroll for speed control
+    const startPosition = window.pageYOffset;
+    const distance = offsetPosition - startPosition;
+    const duration = 600; // Duration in ms (smaller = faster)
+    let start = null;
+
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = timestamp - start;
+      const percent = Math.min(progress / duration, 1);
+      
+      // Ease-out cubic function: 1 - pow(1 - x, 3)
+      const ease = 1 - Math.pow(1 - percent, 3);
+      
+      window.scrollTo(0, startPosition + distance * ease);
+
+      if (progress < duration) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  };
+
+  // --- Navigation & TOC Logic ---
+  const tocLinks = document.querySelectorAll('.sub a');
+  const linkToTargetMap = new Map(); // Link -> Target Element
+
+  tocLinks.forEach(link => {
+    const target = getTargetFromLink(link);
+    if (target) {
+      linkToTargetMap.set(link, target);
+      
+      // Assign ID if missing (for potential reverse lookup or stability)
+      if (!target.id) target.id = 'gen-' + Math.random().toString(36).substr(2, 9);
+
+      link.onclick = (e) => {
+        e.preventDefault();
+        if (window.innerWidth <= 768) setMenuState(false);
+
+        isClickScrolling = true;
+
+        document.querySelectorAll('.sub li').forEach(li => li.classList.remove('active'));
+        let cur = link.parentElement;
+        while (cur && (cur.tagName === 'LI' || cur.tagName === 'UL')) {
+          if (cur.tagName === 'LI') cur.classList.add('active');
+          cur = cur.parentElement;
+          if (cur.classList.contains('sub')) break;
+        }
+
+        smoothScrollToElement(target);
+
+        setTimeout(() => { isClickScrolling = false; }, 700);
+      };
+    }
+  });
+
+  // --- Scroll Spy (Intersection Observer) ---
+  const observerCallback = (entries) => {
+    if (isClickScrolling) return;
+
+    const visibleEntries = entries.filter(e => e.isIntersecting);
+    if (visibleEntries.length === 0) return;
+
+    // Sort by vertical position (top) to find the top-most visible header
+    visibleEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    
+    const targetEntry = visibleEntries[0];
+    const targetElement = targetEntry.target;
+
+    // Find corresponding link
+    let activeLink = null;
+    for (const [link, target] of linkToTargetMap.entries()) {
+      if (target === targetElement) {
+        activeLink = link;
+        break;
+      }
+    }
+
+    if (activeLink) {
+      // Remove all active classes
+      document.querySelectorAll('.sub li').forEach(li => li.classList.remove('active'));
+      
+      // Add active to current and parents
+      let current = activeLink.parentElement; // li
+      while (current && (current.tagName === 'LI' || current.tagName === 'UL')) {
+         if (current.tagName === 'LI') current.classList.add('active');
+         current = current.parentElement;
+         if (current.classList.contains('sub')) break;
+      }
+
+      // Auto-scroll sidebar
+      const menuRect = sub.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      if (linkRect.top < menuRect.top + 50 || linkRect.bottom > menuRect.bottom - 50) {
+         activeLink.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  };
+
+  const observer = new IntersectionObserver(observerCallback, {
+    rootMargin: '-10% 0px -70% 0px',
+    threshold: 0 // Trigger as soon as any part is visible
+  });
+
+  // Observe all identified targets
+  linkToTargetMap.forEach(target => observer.observe(target));
+
+  // --- Back to Top ---
+  topBtn.addEventListener('click', () => {
+    // Custom smooth scroll for speed control
+    const startPosition = window.pageYOffset;
+    const distance = -startPosition;
+    const duration = 400; // Duration in ms (smaller = faster)
+    let start = null;
+
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = timestamp - start;
+      const percent = Math.min(progress / duration, 1);
+      
+      const ease = 1 - Math.pow(1 - percent, 3);
+      
+      window.scrollTo(0, startPosition + distance * ease);
+
+      if (progress < duration) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  });
+
+  const handleScroll = () => {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    if (scrollY > 300) {
+      topBtn.classList.add('visible');
+    } else {
+      topBtn.classList.remove('visible');
+    }
+  };
+  
+  window.addEventListener('scroll', handleScroll, { passive: true });
+});
+</script>
+<!-- ▲HTML目次メニュー用スタイル＋JS -->
